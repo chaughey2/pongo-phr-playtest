@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103d30"><link rel="manifest" href="qualification.webmanifest"><title>Pongo! Alpha 95-Q1</title><style>body{margin:0;background:#103d30;color:#fff5d9;font:17px system-ui;padding: max(24px,env(safe-area-inset-top)) 20px 24px}main{max-width:650px;margin:auto}h1{font:italic bold 44px Georgia;margin:0 0 12px}button,a{font:inherit}button{display:block;width:100%;padding:14px;border:1px solid #d7bc81;border-radius:10px;background:#fff5d9;color:#103d30;margin:12px 0}button:disabled{opacity:.45}a{color:#fff5d9}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}label{display:block;margin:16px 0}input{font:inherit;width:100%;box-sizing:border-box;padding:8px}</style></head><body><main><h1>Pongo!</h1><h2>Mobile intelligence check</h2><p>Alpha 95-Q1 · qualification only. Synthetic positions; no game commitments or player data changes.</p><p id="status" role="status">Checking authenticated delivery…</p><label>iOS version (Settings → General → About)<input id="ios" placeholder="e.g. 26.2" autocomplete="off"></label><button id="run" disabled>Run tests</button><button id="save" disabled>Save evidence JSON</button><pre id="log"></pre><a href="./">Return to Pongo!</a></main><script type="module">
+const status=document.getElementById('status');
+try {
+ const scope=new URL('./',location.href).href, sw=navigator.serviceWorker, c=sw?.controller;
+ if(!isSecureContext||!c||c.scriptURL!==new URL('sw.js?v=alpha92-comp01-pages1-phr1',scope).href)throw Error('Open the main Pongo! edition first, then reopen this page.');
+ const reg=await sw.getRegistration(scope);
+ if(!reg||reg.scope!==scope||reg.active!==c||reg.waiting||reg.installing)throw Error('Close other Pongo! windows and reopen after the update.');
+ const reply=await new Promise((resolve,reject)=>{const ch=new MessageChannel(),t=setTimeout(()=>{ch.port1.close();reject(Error('Controller did not answer'));},4000);ch.port1.onmessage=e=>{clearTimeout(t);ch.port1.close();resolve(e.data)};c.postMessage('UI02-delivery-status',[ch.port2]);});
+ if(reply.version!=='pongo-mobile:'+scope+':0.3.0-alpha95-Q1'||sw.controller!==c)throw Error('Wrong delivery version; reopen after update.');
+ const {initialize}=await import('./qualification-runner.mjs');await initialize(c,reply.version);
+}catch(e){status.textContent='Not ready: '+e.message;}
+</script></body></html>
