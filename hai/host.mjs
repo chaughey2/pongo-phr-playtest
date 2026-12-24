@@ -14,11 +14,25 @@ const identities=Object.freeze({
  worker:'e0eeac61296f9d3293aba61e931887da22284d7ffa679b36d504b0fa5eace14b',
  contract:'54ac29dee3c4812adebf3a3c616089d51f0c73eac166f72d14e39bd0901c4043'
 });
+// Candidate operational scope. User-agent checks are a compatibility filter, not attestation.
+// One-time candidate bootstrap, covered by the existing startup scope block.
+const mobileRealm=globalThis;
+let mobileBootstrap=null;
+function bootstrap(){
+ if(mobileBootstrap!==null)return mobileBootstrap;
+ try{
+  const n=mobileRealm.navigator,u=n?.userAgent??'';
+  return mobileBootstrap=mobileRealm.sessionStorage?.getItem('pongo.mob01.test.v1')==='enabled'&&
+   u.length<=512&&/iPhone/.test(u)&&/AppleWebKit\//.test(u)&&
+   !/(CriOS|FxiOS|EdgiOS|OPiOS|GSA)\//.test(u)&&
+   (n?.standalone===true||(/Version\//.test(u)&&/Safari\//.test(u)))&&
+   typeof mobileRealm.Worker==='function';
+ }catch{mobileBootstrap=false;return false;}
+}
 export function scopeMatches(realm){
- const l=realm.location,n=realm.navigator;
- return realm.isSecureContext===true&&l?.protocol==='http:'&&l.hostname==='127.0.0.1'&&l.port==='8765'&&
-  /Windows NT 10\.0/.test(n?.userAgent??'')&&/Win64; x64/.test(n?.userAgent??'')&&
-  /Firefox\/162\.0(?:\.1)?(?:\s|$)/.test(n?.userAgent??'')&&/rv:162\.0/.test(n?.userAgent??'')&&
+ const l=realm.location;
+ return realm===mobileRealm&&bootstrap()&&realm.isSecureContext===true&&
+  l?.origin==='https://chaughey2.github.io'&&l.pathname==='/pongo-phr-playtest/play.html'&&
   typeof realm.crypto?.getRandomValues==='function'&&typeof realm.crypto?.subtle?.digest==='function';
 }
 export function cryptoIdentity(realm){
@@ -32,10 +46,9 @@ export function sameCrypto(x,realm){
 // A registered record must bind every source identity and both accepted
 // prerequisite dispositions. Browser UA checks alone do not establish this.
 function accepted(a){
- if(!a||a.direction!=='HAI-D-LI-03'||a.resource!=='TRACK07_ACCEPTED'||
-   a.host!=='TRACK07_ACCEPTED'||a.provider!=='DIGIT10-U32-v1'||
-   a.scope!=='Windows11-Firefox162.0.1-Gecko162-loopback8765'||
-   !a.source||!/^[0-9a-f]{64}$/.test(a.resourceEvidence??'')||!/^[0-9a-f]{64}$/.test(a.hostEvidence??'')||!/^[0-9a-f]{64}$/.test(a.providerRegistration??''))return false;
+ if(!a||a.direction!=='HAI-MOB-01'||a.resource!=='INHERITED_NE02'||
+   a.host!=='CANDIDATE_PENDING_PHYSICAL'||a.provider!=='DIGIT10-U32-v1'||
+   a.scope!=='iPhone-Safari-or-HomeScreen-PHR1'||!a.source)return false;
  return Object.keys(sourceIdentity).every(k=>a.source[k]===sourceIdentity[k]);
 }
 export function liveAvailable(realm=globalThis){return accepted(registeredAcceptance)&&scopeMatches(realm);}

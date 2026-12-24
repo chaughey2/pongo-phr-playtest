@@ -1,3 +1,3 @@
 'use strict';
-const offlineStatus = document.getElementById('offline-status');
-if(offlineStatus) offlineStatus.textContent='Competitive-only public development playtest • authenticated worker delivery; mobile qualification pending.';
+const offlineStatus=document.getElementById('offline-status');
+if(offlineStatus)offlineStatus.textContent='Mobile assistance candidate • authenticated delivery; physical qualification pending.';

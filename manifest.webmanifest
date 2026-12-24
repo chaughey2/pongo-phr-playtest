@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Pongo! PHR1 Playtest",
   "short_name": "Pongo! PHR1",
-  "description": "Experimental Progressive Hand Reduction; competitive-only",
+  "description": "PHR1 development candidate with controlled mobile assistance",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
