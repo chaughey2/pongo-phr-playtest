@@ -6,7 +6,7 @@ try {
  const reg=await sw.getRegistration(scope);
  if(!reg||reg.scope!==scope||reg.active!==c||reg.waiting||reg.installing)throw Error('Close other Pongo! windows and reopen after the update.');
  const reply=await new Promise((resolve,reject)=>{const ch=new MessageChannel(),t=setTimeout(()=>{ch.port1.close();reject(Error('Controller did not answer'));},4000);ch.port1.onmessage=e=>{clearTimeout(t);ch.port1.close();resolve(e.data)};c.postMessage('UI02-delivery-status',[ch.port2]);});
- if(reply.version!=='pongo-mobile:'+scope+':0.3.0-alpha95-Q1'||sw.controller!==c)throw Error('Wrong delivery version; reopen after update.');
+ if(reply.version!=='pongo-mobile:'+scope+':0.3.0-alpha95-Q1-R2'||sw.controller!==c)throw Error('Wrong delivery version; reopen after update.');
  const {initialize}=await import('./qualification-runner.mjs');await initialize(c,reply.version);
 }catch(e){status.textContent='Not ready: '+e.message;}
 </script></body></html>
