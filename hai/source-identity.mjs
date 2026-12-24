@@ -1,0 +1,14 @@
+// Generated from the sealed source snapshot.
+export const sourceIdentity=Object.freeze({
+  "kit": "6246b327535d6d6875f6a52521fb0f89bdb26073c009ba6b1173045924ce5906",
+  "limits": "f997b7337c51ea95e95902e178659b2877308a3edc6fc39834a62e98e1d9619c",
+  "ledger": "75d43cac6140a47ebf5148ac249a5caf85e331c1d6c671811e9fb664027dc244",
+  "entry": "8c7a8c8e9ef3800329bd7c0ede685ecad582a515ed854a69f811bd48315a4588",
+  "host": "85502379664c56d6c9f3eaef1063a2a7f883e394ebe22f2a397579b859105887",
+  "provider": "21500d5661f23e252b9d47396073487f83327166bf12e1ef893574e48cb5d9c9",
+  "accounting": "ecf25def9b22f831626ebf1b71ce810aadfecb39fbed9018df51d748e8241739",
+  "native": "0d5749abebc37bf203cf58a76084c1a129800dbf4a9eab8a7b3efe9bfd41667e",
+  "nativeBytes": 26896,
+  "bridge": "14dd804eed8e3e27b4af5415a3f870e911e85da9d0aea73821f89a3a7a69e57e",
+  "tree": "7e328fed39c4a0057d77ae76e1b00db0dc8e3ea7c24b7a9f61f7fda5c3770eed"
+});

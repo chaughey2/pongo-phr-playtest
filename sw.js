@@ -1,0 +1,62 @@
+'use strict';
+const scope=self.registration.scope;
+const prefix='pongo-mobile:'+scope+':';
+const cacheName=prefix+'0.3.0-alpha92-COMP01-PAGES1-PHR1';
+const home=new URL('index.html',scope).href;
+const gameBytes=new URL('game.txt',scope).href,gameLaunch=new URL('play.html',scope).href;
+const assets=["hai/native-assisted-worker.js", "hai/live-accounting.mjs", "hai/live-limits.mjs", "hai/live-ledger.mjs", "hai/registration.mjs", "hai/source-identity.mjs", "hai/core/audit.mjs", "hai/core/bound-runner.mjs", "hai/core/capture.mjs", "hai/core/guard.mjs", "hai/core/issued-observation.mjs", "hai/core/ledger.mjs", "hai/core/ownership.mjs", "hai/core/policy.mjs", "hai/core/provider.mjs", "hai/core/reference-channel.mjs", "hai/diagnostics.mjs", "hai/host.mjs", "hai/reference-view.mjs", "gang-art/blitz_qf.webp", "gang-art/blitz_wordmark.svg", "blitz-archives.js", "gang-art/blitz_sf.webp", "gang-art/blitz_final.webp", "gang-art/PAU_purified.webp", "gang-art/PAU_main_logo.png", "gang-art/PAU_main_logo.webp", "gang-art/PAU_purified_phrase.jpg", "blitz.js", "blitz-worker.js", "gang-art/intro-classic-six.png", "gang-art/intro-syndicate.webp", "gang-art/intro-pongodhead.webp", "gang-art/Boyz_logo_v2.webp", "gang-art/Eternal_Three_board_v2.webp", "gang-art/Hustlers_diamond_v2.png", "gang-art/Hustlers_logo_v2.webp", "gang-art/boyz-collage-v2.svg", "gang-art/Thord.png", "gang-art/Yehguahc.webp", "gang-art/Rodog.webp", "gang-art/Eternal_Three_landing_v2.webp", "gang-art/Eternal_Three_landing.jpeg", "gang-art/PAU_logo.webp", "gang-art/Hailey.webp", "gang-art/Becky.webp", "gang-art/Christy.webp", "gang-art/Eternal_Three_board.webp", "gang-art/Tarah.jpeg", "gang-art/Tarat.webp", "gang-art/Mother_of_Pongo_board.jpeg", "gang-art/Mother_of_Pongo_logo_landing.jpeg", "gang-art/Mam.jpeg", "gang-art/B1.webp", "gang-art/B2.webp", "gang-art/B3.webp", "gang-art/Busy_Bs_logo.webp", "gang-art/Busy_Bs_mask2.webp", "gang-art/Busy_Bs_logo.png", "gang-art/boyz-collage.svg", "gang-art/hustlers-diamond-blue.png", "gang-art/hustlers-diamond-green.png", "gang-art/hustlers-diamond-red.png", "gang-art/hustlers-diamond-yellow.png", "gang-art/warriors-red-splatter.svg", "index.html", "gang-art/bacon-lights.png", "gang-art/rebelz-fire.webp", "gang-art/warriors-bat.png", "gang-art/warriors-crowbar.png", "gang-art/warriors-gun.png", "gang-art/warriors-knuckles.png", "gang-art/Bjax.webp", "gang-art/Goose.webp", "gang-art/Pongo_Warriors_logo.webp", "gang-art/Rain.webp", "gang-art/run-down-street.jpeg", "gang-art/Cardigang_logo.jpeg", "gang-art/Cardigang_logo_v2.png", "gang-art/Pongo_Coin.png", "gang-art/DEFEATX.png", "gang-art/Bacon_Bros_logo_transparent.png", "gang-art/Belle.webp", "gang-art/Wallace.webp", "gang-art/Francis_1.webp", "gang-art/Francis_2.webp", "gang-art/Kevin.webp", "gang-art/merino-store.webp", "gang-art/pongo-precinct.webp", "gang-art/chain-link.jpg", "gang-art/hustlers-graffiti.svg", "gang-art/rebelz-overpass-haze.webp", "gang-art/T08-C12_Larry.webp", "gang-art/T08-C13_Jerry.png", "gang-art/T08-B04_Randys_Rebelz_transparent.png", "gang-art/T08-B03_Black_Mag_Hustlers_diamond.png", "gang-art/T08-C11_Chucky_Rocks.png", "gang-art/T08-C10_Cool_Mike.png", "gang-art/T08-C09_Sir_Inglish.png", "gang-art/pongo-boyz-color.webp", "gang-art/hustlers-blacktop.jpeg", "gang-art/e3-working.webp", "gang-art/T08-B05_Eternal_Three.png", "gang-art/pongodhead-detail.png", "gang-art/T08-C01_TW.png", "gang-art/T08-C02_Chaughey2.png", "gang-art/T08-C03_Ro-dog.webp", "gang-art/T08-C04_Randy.png", "gang-art/River.jpeg", "gang-art/T08-C06_Kid.png", "gang-art/T08-C07_Psycho-T.png", "gang-art/T08-C08_Boosy.png", "pwa.js", "audio/jingle.wav", "audio/loop.m4a", "audio/loop2.m4a", "audio/loop3.m4a", "audio/loop4.m4a", "audio/loop5.m4a", "audio/loop6.wav", "audio/loop7.m4a", "audio/victory.wav", "audio/pau_encounter.m4a", "audio/pau_encounter_final.m4a", "audio/e3_encounter.m4a", "portraits/A.jpg", "portraits/2.jpg", "portraits/3.jpg", "portraits/4.jpg", "portraits/5.jpg", "portraits/6.jpg", "portraits/7.jpg", "portraits/8.jpg", "portraits/9.jpg", "portraits/10.jpg", "portraits/J.jpg", "portraits/Q.jpg", "portraits/K.jpg", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png", "gang-art/blitz_association_badge.png", "game.txt"].map(p=>new URL(p,scope).href);
+const executable=new Map(Object.entries({"hai/native-assisted-worker.js": "14dd804eed8e3e27b4af5415a3f870e911e85da9d0aea73821f89a3a7a69e57e", "hai/live-accounting.mjs": "ecf25def9b22f831626ebf1b71ce810aadfecb39fbed9018df51d748e8241739", "hai/live-limits.mjs": "f997b7337c51ea95e95902e178659b2877308a3edc6fc39834a62e98e1d9619c", "hai/live-ledger.mjs": "75d43cac6140a47ebf5148ac249a5caf85e331c1d6c671811e9fb664027dc244", "hai/registration.mjs": "1cf8265cdce2718c83e7a484f7dc071f1f37365331e86779bb2f853dddf26266", "hai/source-identity.mjs": "0e505c64e9ef508c215a716c3b66548281c8cbd203c3391e00a33034a3721998", "hai/core/audit.mjs": "a9d1a55f19a68539c15299e65b9d8a5a95774c23c2e15f876271277b64415cf8", "hai/core/bound-runner.mjs": "9b04cfe849606a161e1367bda2fd5a2b0f409df1826d9b11fd1ad2a379da8175", "hai/core/capture.mjs": "f829c744df083af33d912bb8b2aee2bf5af7afbd07ddd65adab03fa589f7df6e", "hai/core/guard.mjs": "3ee8116f504835d989c60c05acfa1ac2068c3575471b575fe70ef52397a8f824", "hai/core/issued-observation.mjs": "e4217e5da9619e6c9380fba9a52989a5a178bda1773ac3f958689731cf1db691", "hai/core/ledger.mjs": "75354af7d1d958dfac5ae09b2b043fdde13c36735b5cb2d41ec5876e89a51eb5", "hai/core/ownership.mjs": "d34caa1569646c13d0054804612a40d559b9f96012e7b4cdb12edc580a089c62", "hai/core/policy.mjs": "1beebb4e25e4feb830052707e936a513790415ec7f8a95217df30b96a62aa0f0", "hai/core/provider.mjs": "21500d5661f23e252b9d47396073487f83327166bf12e1ef893574e48cb5d9c9", "hai/core/reference-channel.mjs": "c62d802ede44654d6d18f9ed585f4aab37d51c2db6b14db3ed77d62ccf1dcb0d", "hai/diagnostics.mjs": "ed8ddd399f8f170586306841884c6d0cbcb30960ebd956618edbb122b8b00712", "hai/host.mjs": "85502379664c56d6c9f3eaef1063a2a7f883e394ebe22f2a397579b859105887", "hai/reference-view.mjs": "cd9da5f16b51ea1e582a4efc4b1cc6b566343c5eefe9ea23b91f7d1d5e1c8718", "blitz-archives.js": "59a1904d1ba2fbbfdce8a5251c72f9d3d3610cba50e265295a5010aa61244565", "blitz.js": "1da82895ff87d5844d5f18b8dad120d21585b2d4dd1a722b1f12ac12d6020818", "blitz-worker.js": "35fee88c7a87d3b2d39a23257bb455ba9a2020f71ef1a5c8940b6e55f5e5b91c", "index.html": "362b0d2f08efa6297aa0221f62e2eecc6fb0626c1338831263de1c5c7a38527c", "pwa.js": "5f9260ae4bd3458fcd335c12790fd0ed9403e23d070eea8b3fcf18e81fd4b7f7", "game.txt": "294b9b28fb61d74f6617c76ab1c37d0560cc083c7314789e67d9a4895bea4ddb"}).map(([p,h])=>[new URL(p,scope).href,h]));
+const stats={digestChecks:0,digestBytes:0,recoveries:0,denials:0};
+const denied=()=>{stats.denials++;return Response.error();};
+self.addEventListener('message',event=>{if(event.data==='UI02-delivery-status'&&event.ports?.[0])event.ports[0].postMessage({version:cacheName,stats:{...stats}});});
+async function checked(response,key){
+ if(!response || response.status!==200 || response.redirected || response.type==='opaque')throw Error('delivery response invalid');
+ const bytes=await response.arrayBuffer();
+ stats.digestChecks++;stats.digestBytes+=bytes.byteLength;
+ const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(h!==executable.get(key))throw Error('delivery digest mismatch');
+ const headers=new Headers({'Content-Type':(key.endsWith('.html')||key===gameBytes)?'text/html; charset=utf-8':'text/javascript; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Pongo-Delivery':'alpha92-comp01-pages1-phr1','X-Pongo-SHA256':h});
+ return new Response(bytes,{status:200,headers});
+}
+async function network(key){return fetch(new Request(key,{cache:'no-store',redirect:'error',credentials:'same-origin'}));}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ // Never claim existing clients or skip waiting. The cache is version-specific.
+ const cache=await caches.open(cacheName);
+ try{
+ for(const key of assets){const r=await network(key);if(executable.has(key)){await cache.put(key,await checked(r,key));}else{if(!r.ok)throw Error('asset missing');await cache.put(key,r);}}
+ }catch(e){await caches.delete(cacheName);throw e;}
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ // Activation follows native lifecycle; predecessor clients must have closed.
+ for(const name of await caches.keys())if(name===prefix+'0.3.0-alpha90-UI01')await caches.delete(name);
+})()));
+async function deliver(key){
+ const cache=await caches.open(cacheName);
+ if(executable.has(key)){
+  try{return await checked(await cache.match(key),key);}catch(e){
+   try{const safe=await checked(await network(key),key);await cache.put(key,safe.clone());stats.recoveries++;return safe;}catch(e){return denied();}
+  }
+ }
+ return await cache.match(key)||await network(key);
+}
+self.addEventListener('fetch',event=>{
+ const req=event.request,u=new URL(req.url);
+ if(u.origin!==new URL(scope).origin){event.respondWith(denied());return;}
+ const virtualGame=u.href===gameLaunch&&req.mode==='navigate';
+ const key=virtualGame?gameBytes:(u.href===scope&&req.mode==='navigate')?home:u.href;
+ if(u.href===gameBytes||u.href===gameLaunch&&!virtualGame){event.respondWith(denied());return;}
+ // Worker installation/update is browser-managed, not mediated by this fetch path.
+ // Deny unlisted same-origin resources and aliases, including executable queries.
+ if(req.method!=='GET'||!assets.includes(key)||(req.mode==='navigate'&&key!==home&&!virtualGame)||(['script','worker','sharedworker','serviceworker','document','iframe','object','embed','audioworklet','paintworklet'].includes(req.destination)&&!executable.has(key))){event.respondWith(denied());return;}
+ event.respondWith((async()=>{
+  try{
+  const response=await deliver(key);
+  if(!executable.has(key)&&req.headers.has('range')&&/\.(wav|m4a)$/.test(u.pathname)){
+   const bytes=await response.arrayBuffer(),m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.get('range'));
+   if(m){const start=Number(m[1]),end=m[2]?Math.min(Number(m[2]),bytes.byteLength-1):bytes.byteLength-1;if(start<=end)return new Response(bytes.slice(start,end+1),{status:206,headers:{'Content-Type':u.pathname.endsWith('.m4a')?'audio/mp4':'audio/wav','Content-Range':`bytes ${start}-${end}/${bytes.byteLength}`,'Accept-Ranges':'bytes','Content-Length':String(end-start+1)}});}
+   return new Response(null,{status:416,headers:{'Content-Range':`bytes */${bytes.byteLength}`}});
+  }
+  return response;
+  }catch(e){return denied();}
+ })());
+});
