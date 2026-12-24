@@ -14,16 +14,15 @@ const identities=Object.freeze({
  worker:'e0eeac61296f9d3293aba61e931887da22284d7ffa679b36d504b0fa5eace14b',
  contract:'54ac29dee3c4812adebf3a3c616089d51f0c73eac166f72d14e39bd0901c4043'
 });
-// Candidate operational scope. User-agent checks are a compatibility filter, not attestation.
-// One-time candidate bootstrap, covered by the existing startup scope block.
+// Accepted developmental operational scope. User-agent checks are a compatibility filter, not attestation.
+// One-time platform bootstrap, covered by the existing startup scope block.
 const mobileRealm=globalThis;
 let mobileBootstrap=null;
 function bootstrap(){
  if(mobileBootstrap!==null)return mobileBootstrap;
  try{
   const n=mobileRealm.navigator,u=n?.userAgent??'';
-  return mobileBootstrap=mobileRealm.sessionStorage?.getItem('pongo.mob01.test.v1')==='enabled'&&
-   u.length<=512&&/iPhone/.test(u)&&/AppleWebKit\//.test(u)&&
+  return mobileBootstrap=u.length<=512&&/iPhone/.test(u)&&/AppleWebKit\//.test(u)&&
    !/(CriOS|FxiOS|EdgiOS|OPiOS|GSA)\//.test(u)&&
    (n?.standalone===true||(/Version\//.test(u)&&/Safari\//.test(u)))&&
    typeof mobileRealm.Worker==='function';
@@ -47,7 +46,7 @@ export function sameCrypto(x,realm){
 // prerequisite dispositions. Browser UA checks alone do not establish this.
 function accepted(a){
  if(!a||a.direction!=='HAI-MOB-01'||a.resource!=='INHERITED_NE02'||
-   a.host!=='CANDIDATE_PENDING_PHYSICAL'||a.provider!=='DIGIT10-U32-v1'||
+   a.host!=='HAI-MOB-01-OP-CLEAR-01'||a.provider!=='DIGIT10-U32-v1'||
    a.scope!=='iPhone-Safari-or-HomeScreen-PHR1'||!a.source)return false;
  return Object.keys(sourceIdentity).every(k=>a.source[k]===sourceIdentity[k]);
 }
