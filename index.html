@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=auto"><meta name="theme-color" content="#103d30"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><title>Pongo!</title><style>body{background:#103d30;color:#fff5d9;font:16px system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center}main{text-align:center;max-width:340px;padding:24px}h1{font:italic bold 64px Georgia;margin:0 0 18px}p{line-height:1.5}button{padding:12px 24px;border:1px solid #d7bc81;border-radius:9px;background:#d7bc81;color:#103d30;font:700 16px system-ui}progress{width:100%;height:14px;accent-color:#d7bc81}#detail{font-size:13px;color:#d7bc81}</style><main><h1>Pongo!</h1><p id="status" role="status">Preparing Pongo!…</p><progress id="progress" aria-label="Preparation progress"></progress><p id="detail" aria-live="polite">Checking application version…</p><button id="retry" hidden>Try again</button></main><script>
 'use strict';
-const scope=new URL('./',location.href).href, workerURL=new URL('sw.js?v=alpha96-hai-mob01-c1',scope).href, version='pongo-mobile:'+scope+':0.3.0-alpha117';
+const scope=new URL('./',location.href).href, workerURL=new URL('sw.js?v=alpha96-hai-mob01-c1',scope).href, version='pongo-mobile:'+scope+':0.3.0-alpha118';
 const knownURLs=new Set([workerURL,new URL('sw.js?v=alpha92-comp01-pages1-phr1',scope).href]);
 const recoveryHash='#startup-recovery';
 const gameURL=new URL('play.html',scope).href;
@@ -47,7 +47,7 @@ async function start(){
   if(!stopped)opening(total);
   return;
  }
- const manifest=await fetch(new URL('release.json',scope),{cache:'no-store',redirect:'error'});if(!manifest.ok)throw Error('Release identity unavailable.');const release=await manifest.json();if(release.version!=='0.3.0-alpha117'||! /^[0-9a-f]{64}$/.test(release.workerSha256))throw Error('Release identity invalid.');
+ const manifest=await fetch(new URL('release.json',scope),{cache:'no-store',redirect:'error'});if(!manifest.ok)throw Error('Release identity unavailable.');const release=await manifest.json();if(release.version!=='0.3.0-alpha118'||! /^[0-9a-f]{64}$/.test(release.workerSha256))throw Error('Release identity invalid.');
  const prior=await service.getRegistration(scope);if(prior&&(prior.scope!==scope||[prior.active,prior.waiting,prior.installing].some(w=>w&&!knownURLs.has(w.scriptURL))))throw Error('Unexpected existing registration.');
  const registrationURL=prior?.installing?.scriptURL||prior?.waiting?.scriptURL||prior?.active?.scriptURL||workerURL;
  const response=await fetch(registrationURL,{cache:'no-store',redirect:'error'});if(!response.ok)throw Error('Worker unavailable.');const bytes=await response.arrayBuffer();const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');if(digest!==release.workerSha256)throw Error('Worker identity mismatch.');
