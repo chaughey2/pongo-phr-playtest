@@ -14,24 +14,16 @@ const identities=Object.freeze({
  worker:'e0eeac61296f9d3293aba61e931887da22284d7ffa679b36d504b0fa5eace14b',
  contract:'54ac29dee3c4812adebf3a3c616089d51f0c73eac166f72d14e39bd0901c4043'
 });
-// Accepted developmental operational scope. User-agent checks are a compatibility filter, not attestation.
-// One-time platform bootstrap, covered by the existing startup scope block.
-const mobileRealm=globalThis;
-let mobileBootstrap=null;
-function bootstrap(){
- if(mobileBootstrap!==null)return mobileBootstrap;
- try{
-  const n=mobileRealm.navigator,u=n?.userAgent??'';
-  return mobileBootstrap=u.length<=512&&/iPhone/.test(u)&&/AppleWebKit\//.test(u)&&
-   !/(CriOS|FxiOS|EdgiOS|OPiOS|GSA)\//.test(u)&&
-   (n?.standalone===true||(/Version\//.test(u)&&/Safari\//.test(u)))&&
-   typeof mobileRealm.Worker==='function';
- }catch{mobileBootstrap=false;return false;}
-}
+// Browser capabilities establish eligibility within the existing authenticated delivery scope.
 export function scopeMatches(realm){
- const l=realm.location;
- return realm===mobileRealm&&bootstrap()&&realm.isSecureContext===true&&
-  l?.origin==='https://chaughey2.github.io'&&l.pathname==='/pongo-phr-playtest/play.html'&&
+ if(realm!==globalThis)return false;
+ const loc=realm.location,controller=realm.navigator?.serviceWorker?.controller;
+ const root='https://chaughey2.github.io/pongo-phr-playtest/';
+ return realm.isSecureContext===true&&realm.top===realm&&loc?.href===root+'play.html'&&
+  controller?.state==='activated'&&
+  (controller.scriptURL===root+'sw.js?v=alpha96-hai-mob01-c1'||
+   controller.scriptURL===root+'sw.js?v=alpha92-comp01-pages1-phr1')&&
+  typeof realm.Worker==='function'&&typeof realm.MessageChannel==='function'&&
   typeof realm.crypto?.getRandomValues==='function'&&typeof realm.crypto?.subtle?.digest==='function';
 }
 export function cryptoIdentity(realm){
@@ -47,7 +39,7 @@ export function sameCrypto(x,realm){
 function accepted(a){
  if(!a||a.direction!=='HAI-MOB-01'||a.resource!=='INHERITED_NE02'||
    a.host!=='HAI-MOB-01-OP-CLEAR-01'||a.provider!=='DIGIT10-U32-v1'||
-   a.scope!=='iPhone-Safari-or-HomeScreen-PHR1'||!a.source)return false;
+   a.extension!=='HAI-XP-01'||a.scope!=='Secure-controlled-local-play-PHR1'||!a.source)return false;
  return Object.keys(sourceIdentity).every(k=>a.source[k]===sourceIdentity[k]);
 }
 export function liveAvailable(realm=globalThis){return accepted(registeredAcceptance)&&scopeMatches(realm);}
